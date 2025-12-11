@@ -1,0 +1,161 @@
+{% extends "layout.html" %}
+
+{% block title %}Home | Your Name{% endblock %}
+
+{% block content %}
+<div class="content">
+    
+    <section class="hero-section">
+        
+        <div class="welcome-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-monitor">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+        </div>
+        
+        <h1 class="hero-title">Welcome to my Portfolio.</h1>
+        <p class="hero-subtitle">
+            Hi, it’s Kurt — welcome to my portfolio.
+            Here, you’ll find my projects, skills, and the work I’ve built as I continue growing in the field of IT.
+        </p>
+
+        <a href="{{ url_for('projects') }}" class="btn btn-primary-hero">
+            View My Projects &rarr;
+        </a>
+        
+        <p class="secondary-info"></p>
+    </section>
+    
+    <hr>
+
+    <section class="featured-projects">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-image-container">
+                    <a href="#" onclick="showModal('{{ url_for('static', filename='images/flask_crud_screenshot.png') }}', 'Flask Crud - Student List Application'); return false;">
+                        <img src="{{ url_for('static', filename='images/flask_crud_screenshot.png') }}" alt="Screenshot of Flask Crud Student List application" class="project-image square-image">
+                    </a>
+                </div>
+                <div class="project-details">
+                    <h3 class="project-title">Flask Crud</h3>
+                    <p class="project-description">This project illustrates the process of adding a new record to this project's web-based 'Student List' application. It shows the empty list, then the 'Add Student' form being filled out, and finally the updated list successfully displaying the new student's record...</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image-container">
+                    <a href="#" onclick="showModal('{{ url_for('static', filename='images/my_flask_app_screenshot.png') }}', 'My Flask App - Multi-Page Website Example'); return false;">
+                        <img src="{{ url_for('static', filename='images/my_flask_app_screenshot.png') }}" alt="Screenshot of My Flask App website" class="project-image square-image">
+                    </a>
+                </div>
+                <div class="project-details">
+                    <h3 class="project-title">My Flask App</h3>
+                    <p class="project-description">This image shows a simple multi-page website built using the Flask web framework, which is commonly used in Python development.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image-container">
+                    <a href="#" onclick="showModal('{{ url_for('static', filename='images/python_program_screenshot.png') }}', 'Python Program - Grade Calculation Tool'); return false;">
+                        <img src="{{ url_for('static', filename='images/python_program_screenshot.png') }}" alt="Screenshot of Python console program" class="project-image square-image">
+                    </a>
+                </div>
+                <div class="project-details">
+                    <h3 class="project-title">Python Program</h3>
+                    <p class="project-description">This project displays the output of a console-based program, likely a student or class data analysis tool, focusing on grade calculation and summary reporting.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image-container">
+                    <a href="#" onclick="showModal('{{ url_for('static', filename='images/ecommerce_website_screenshot.png') }}', 'FEU Cavite E-commerce Website Project'); return false;">
+                        <img src="{{ url_for('static', filename='images/ecommerce_website_screenshot.png') }}" alt="Screenshot of E-commerce Website" class="project-image square-image">
+                    </a>
+                </div>
+                <div class="project-details">
+                    <h3 class="project-title">Website</h3>
+                    <p class="project-description">This project displays the homepage of an e-commerce website for FEU Cavite merchandise, likely developed as a project using VS Code and the Laravel framework...</p>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-image-container">
+                    <a href="#" onclick="showModal('{{ url_for('static', filename='images/adobeanimation.png') }}', 'FEU Cavite E-commerce Website Project'); return false;">
+                        <img src="{{ url_for('static', filename='images/adobeanimation.png') }}" alt="Screenshot of E-commerce Website" class="project-image square-image">
+                    </a>
+                </div>
+                <div class="project-details">
+                    <h3 class="project-title">Adobe Animation (Bone Tool)</h3>
+                    <p class="project-description">The main stage features a stylized, blonde character wearing a Santa hat and a green dress, standing under a spotlight against a dramatic backdrop of red stage curtains.</p>
+                </div>
+            </div>
+
+                        <div class="project-card">
+                <div class="project-image-container">
+                    <a href="#" onclick="showModal('{{ url_for('static', filename='images/adobephotoshop.png') }}', 'FEU Cavite E-commerce Website Project'); return false;">
+                        <img src="{{ url_for('static', filename='images/adobephotoshop.png') }}" alt="Screenshot of E-commerce Website" class="project-image square-image">
+                    </a>
+                </div>
+                <div class="project-details">
+                    <h3 class="project-title">Adobe Photoshop (Pen Tool)</h3>
+                    <p class="project-description">The main image displayed in the center canvas is a holiday gift box with a festive, diagonal red and green striped pattern. The box is topped with a large, shiny golden bow.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <hr>
+    
+    <section class="tech-stack">
+        <h2>My Tech Stack</h2>
+        
+        <h3>For Development</h3>
+        <div class="tech-grid">
+            
+            <div class="tech-card">
+                <img src="{{ url_for('static', filename='images/htmlL.png') }}" alt="HTML5 Logo" width="65" height="65" class="tech-logo">
+                <h3>HTML5</h3>
+                <p>Structure & Semantics</p>
+            </div>
+            
+            <div class="tech-card">
+                <img src="{{ url_for('static', filename='images/cssL.png') }}" alt="CSS3 Logo" width="65" height="65" class="tech-logo">
+                <h3>CSS3</h3>
+                <p>Styling & Design</p>
+            </div>
+
+            <div class="tech-card">
+                <img src="{{ url_for('static', filename='images/jsL.png') }}" alt="JavaScript Logo" width="65" height="65" class="tech-logo">
+                <h3>JavaScript</h3>
+                <p>Interactivity & Logic</p>
+            </div>
+
+            <div class="tech-card">
+                <img src="{{ url_for('static', filename='images/phpL.png') }}" alt="PHP Logo" width="65" height="65" class="tech-logo">
+                <h3>PHP</h3>
+                <p>Server-side Scripting</p>
+            </div>
+        </div>
+
+        <h3>For Designing</h3>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <img src="{{ url_for('static', filename='images/animateL.png') }}" alt="Adobe Animate Logo" width="65" height="65" class="tech-logo">
+                <h3>Adobe Animate</h3>
+                <p>Interactive Content</p>
+            </div>
+
+            <div class="tech-card">
+                <img src="{{ url_for('static', filename='images/psL.png') }}" alt="Adobe Photoshop Logo" width="65" height="65" class="tech-logo">
+                <h3>Adobe Photoshop</h3>
+                <p>Image Manipulation</p>
+            </div>
+        </div>
+    </section>
+    
+</div>
+{% endblock %}

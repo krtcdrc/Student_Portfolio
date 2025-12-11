@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+
+
+{% block title %}Profile{% endblock %}
+
+
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <div class="profile-header-area">
+
+            <div class="avatar-placeholder">
+
+            
+
+                <img src="{{ url_for('static', filename='images/your_profile_photo.jpg') }}"
+
+                    alt="{{ current_user.username }}'s Profile Picture"
+
+                    class="profile-avatar">
+
+                </div>
+
+        
+
+            <h2 class="profile-title">
+
+                {{ current_user.username }}'s Profile
+
+            </h2>
+
+            <p class="profile-course-info">{{ current_user.course }}</p>
+
+        </div>
+
+
+
+        <form method="POST" class="profile-form">
+
+        
+
+            <div class="form-group">
+
+                <label for="username">Username:</label>
+
+                <input type="text" id="username" name="username" value="{{ current_user.username }}" required>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="course">Course/Major:</label>
+
+                <input type="text" id="course" name="course" value="{{ current_user.course }}">
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="bio">Bio / About Me:</label>
+
+                <textarea id="bio" name="bio" placeholder="Tell us a little about yourself and your career goals.">{{ current_user.bio }}</textarea>
+
+            </div>
+
+
+
+            <button type="submit" class="btn-primary-hero">Save Profile Details</button>
+
+        </form>
+
+
+
+        <div class="view-link">
+
+            <p>
+
+                <a href="{{ url_for('public_portfolio', username=current_user.username) }}" target="_blank" class="btn-link">
+
+                    View Public Portfolio &rarr;
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

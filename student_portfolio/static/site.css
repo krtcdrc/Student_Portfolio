@@ -1,0 +1,1308 @@
+:root {
+    /* Enhanced Palette */
+    --color-primary: #4a90e2; /* Professional Accent Blue */
+    --color-secondary: #ff6b6b; /* Soft Salmon for highlights/errors */
+    --color-text: #2c3e50; /* Darker, softer text for readability */
+    --color-text-dark: #ecf0f1; /* Light text for dark areas */
+    --color-background-dark: #1e272e; /* Deep Charcoal/Navy (Softer Dark Mode) */
+    --color-background-light: #fffffff8; /* Near-White background for content */
+    --color-card-light: #ffffff; /* Pure white for card interiors */
+
+    /* Shadows & Radii */
+    --shadow-subtle: 0 4px 10px rgba(0,0,0,0.1);
+    --shadow-deep: 0 10px 30px rgba(0,0,0,0.3);
+    --radius-default: 12px;
+}
+
+/* --------------------------------------------------- */
+/* === 1. Body & Background === */
+/* --------------------------------------------------- */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* Subtle background: Dark color with a light texture/gradient for depth */
+    background-color: var(--color-background-dark);
+    background-image: radial-gradient(circle at 1% 1%, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 50%),
+                      radial-gradient(circle at 99% 99%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 50%);
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+
+    /* Text color for body (mainly for fixed navbar text) */
+    color: var(--color-text-dark);
+    padding-top: 70px; /* Increased padding for fixed navbar */
+}
+
+/* Add subtle shadow to white text on dark background for clarity */
+.navbar a, .aligned-footer {
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------- */
+/* === 2. Navbar === */
+/* --------------------------------------------------- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Enhanced Glassmorphism effect */
+    background-color: rgba(30, 39, 46, 0.85); /* Slightly lighter dark base */
+    backdrop-filter: blur(15px); /* Stronger blur */
+    -webkit-backdrop-filter: blur(15px);
+
+    color: var(--color-text-dark);
+    padding: 15px 30px;
+    border-radius: 0 0 var(--radius-default) var(--radius-default);
+
+    width: 95%;
+    max-width: 1300px; /* Slightly wider */
+
+    display: flex;
+    justify-content: flex-end; /* FIX: Align items to the right side of the navbar container */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4); /* Deeper shadow */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle white border */
+    z-index: 1000;
+}
+
+.navbar a {
+    color: var(--color-text-dark);
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: 500;
+    font-size: 18px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Underline animation */
+.navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--color-primary);
+    transition: width 0.4s ease;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+    left: 0;
+    right: auto;
+}
+
+.navbar a:hover {
+    color: var(--color-primary);
+    transform: none;
+}
+
+/* --------------------------------------------------- */
+/* === 3. Content Box / Dashboard === */
+/* --------------------------------------------------- */
+
+/* Wrapper for content to allow footer positioning */
+.page-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 70px; /* Space for the fixed footer */
+}
+
+.content {
+    /* Neumorphic/Elevated look on dark background */
+    background: var(--color-background-light);
+    padding: 60px; /* Increased padding */
+    border-radius: 25px; /* Softer, larger radius */
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.3), /* Deep outer shadow */
+        inset 0 0 15px rgba(255,255,255,0.8); /* Subtle inner light highlight */
+
+    max-width: 1100px; /* Wider content area */
+    width: 90%;
+    text-align: left;
+    margin-top: 30px;
+    border: 1px solid rgba(0,0,0,0.05); /* Very light border */
+}
+
+/* --------------------------------------------------- */
+/* === 4. Headings & Paragraphs === */
+/* --------------------------------------------------- */
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 25px;
+    border-bottom: 3px solid var(--color-primary);
+    display: inline-block;
+    padding-bottom: 5px;
+    letter-spacing: -0.2px;
+}
+
+h3 {
+    /* Basic styling for H3, often used inside cards/sections */
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 15px 0;
+}
+
+p {
+    color: var(--color-text);
+    line-height: 1.75;
+    margin-bottom: 1.5em;
+    font-weight: 300;
+}
+
+/* List styles for a cleaner look */
+ul, ol {
+    margin: 0 0 20px 20px;
+    padding: 0;
+}
+
+ul li {
+    padding-left: 10px;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+/* --------------------------------------------------- */
+/* === 5. Buttons === */
+/* --------------------------------------------------- */
+button, .btn {
+    background-color: var(--color-primary);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 14px 35px; /* Larger padding */
+    border: none; /* Border removed for cleaner look */
+    border-radius: 10px; /* Slightly larger radius */
+    cursor: pointer;
+    display: inline-block;
+    margin: 20px 10px 20px 0;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+    box-shadow: 0 8px 15px rgba(74, 144, 226, 0.3); /* Primary color shadow */
+    text-decoration: none; /* Ensure buttons don't have underlines */
+}
+
+button:hover, .btn:hover {
+    background-color: #3a7bd5;
+    transform: translateY(-4px); /* Stronger lift on hover */
+    box-shadow: 0 12px 25px rgba(74, 144, 226, 0.45);
+}
+
+/* Secondary Button Style */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    box-shadow: none;
+    padding: 12px 33px; /* Adjusted padding to account for border */
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 8px 15px rgba(74, 144, 226, 0.3);
+}
+
+/* General button-link styles used in cards/dashboard actions */
+.btn-primary-small, .btn-secondary-small {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* --------------------------------------------------- */
+/* === 6. Alerts (Flash Messages) === */
+/* --------------------------------------------------- */
+.flash-area {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto 0;
+}
+
+.alert {
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    box-shadow: var(--shadow-subtle);
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+}
+
+/* --------------------------------------------------- */
+/* === 6.5 Project Page Header (projects.html specific) === */
+/* --------------------------------------------------- */
+.project-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.project-intro {
+    font-size: 1.1em;
+    color: #555;
+    max-width: 800px;
+    margin: 15px auto 30px;
+}
+
+.add-project-btn {
+    margin-top: 15px !important;
+}
+
+
+/* --------------------------------------------------- */
+/* === 7. Project Grid & Cards (For projects.html & FEATURED PROJECTS on home.html) === */
+/* --------------------------------------------------- */
+/* The general container for projects */
+.project-grid, .projects-grid {
+    display: grid;
+    /* Updated grid for better scaling */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    padding-top: 15px;
+    width: 100%;
+}
+
+/* The card itself */
+.project-card {
+    border: none;
+    border-radius: 15px;
+    background: var(--color-card-light);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12); /* Softer shadow */
+    text-align: left;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.25);
+    border: 1px solid var(--color-primary);
+}
+
+/* Project Image (used in both projects.html and the new home.html section) */
+.project-card img, .project-image {
+    max-width: 100%;
+    border-radius: 15px 15px 0 0;
+    display: block;
+    object-fit: cover;
+    height: 220px;
+    width: 100%;
+    /* Reset other image styles */
+    margin: 0;
+    box-shadow: none;
+    border: none;
+}
+
+/* Content wrapper (used in projects.html) */
+.project-card .card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Content wrapper (used in home.html) */
+.project-card .project-details {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.project-card h3, .project-card .project-title {
+    margin: 0 0 5px;
+    color: var(--color-text);
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.project-card p, .project-card .project-description {
+    margin: 0 0 15px;
+    color: #666;
+    font-size: 1em;
+    flex-grow: 1;
+}
+
+.project-links {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.btn-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1em;
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.btn-link:hover {
+    color: #3a7bd5;
+    transform: translateX(5px);
+}
+
+.empty-projects-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    background-color: #f0f4f7;
+    border-radius: 10px;
+    color: var(--color-text);
+}
+
+
+/* === CUSTOM STYLING FOR HOME PAGE FEATURED PROJECTS SECTION === */
+.featured-projects {
+    padding: 20px 0 50px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08); /* Matches hero section divider */
+}
+
+.featured-projects h2 {
+    text-align: center;
+    border-bottom: none; /* Override standard h2 underline */
+    margin-bottom: 40px;
+    padding-bottom: 0;
+}
+
+.project-card .project-image-container {
+    /* No need for extra container styling since .project-card img covers it */
+    width: 100%;
+}
+/* ======================================================================= */
+
+
+/* --------------------------------------------------- */
+/* === 8. General Images === */
+/* --------------------------------------------------- */
+img:not(.project-card img):not(.tech-logo):not(.project-list-item-content img) {
+    max-width: 100%;
+    border-radius: var(--radius-default);
+    display: block;
+    margin: 0 auto 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* --------------------------------------------------- */
+/* === 9. Footer (Updated to target .aligned-footer for perfect centering) === */
+/* --------------------------------------------------- */
+.aligned-footer {
+    position: fixed; /* Fixed position */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-background-dark);
+    color: var(--color-text-dark);
+    text-align: center; /* Ensures the text is centered */
+    padding: 15px 0; /* Slightly smaller padding */
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3); /* Shadow on top edge */
+    z-index: 999;
+}
+
+
+/* --------------------------------------------------- */
+/* === 10. Responsive Design (Media Queries) === */
+/* --------------------------------------------------- */
+@media (max-width: 768px) {
+    .content {
+        padding: 40px 20px;
+        border-radius: 15px;
+    }
+
+    .navbar {
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    .navbar a {
+        font-size: 16px;
+        margin: 5px 10px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .project-grid, .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    body {
+        padding-top: 60px;
+    }
+
+    .hero-title {
+        font-size: 38px;
+    }
+
+    /* Responsive adjustment for dashboard grid */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* --------------------------------------------------- */
+/* === 11. Hero Section & Typography Enhancements (Home Page) === */
+/* --------------------------------------------------- */
+.hero-section {
+    text-align: center;
+    padding: 20px 0 50px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hero-title {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-top: 10px;
+    margin-bottom: 15px;
+    letter-spacing: -1.5px;
+}
+
+.hero-subtitle {
+    font-size: 1.25em;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 35px;
+    line-height: 1.7;
+}
+
+.btn-primary-hero {
+    margin: 30px auto 20px;
+    font-size: 19px;
+    padding: 15px 40px;
+    display: inline-block;
+}
+
+.secondary-info {
+    font-size: 0.9em;
+    color: #999;
+}
+
+.welcome-icon svg {
+    color: var(--color-primary);
+    stroke-width: 1.5;
+    /* UPDATED: Using the new subtle floating animation */
+    animation: float-subtle 4s ease-in-out infinite;
+}
+
+/* --------------------------------------------------- */
+/* === 12. Tech Stack Grid Styling (Aesthetic Cards) === */
+/* --------------------------------------------------- */
+.tech-stack h2 {
+    text-align: center;
+    border-bottom: none;
+    margin-bottom: 40px;
+    font-size: 30px;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.tech-card {
+    background: var(--color-card-light);
+    padding: 30px 15px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-subtle);
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+}
+
+.tech-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(74, 144, 226, 0.25);
+}
+
+.tech-logo {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+
+.tech-card:hover .tech-logo {
+    animation: rotate-y 1s ease-out;
+    transform: scale(1.1);
+}
+
+.tech-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 0 0 5px;
+}
+
+.tech-card p {
+    font-size: 0.9em;
+    color: #999;
+    margin: 0;
+}
+
+/* --------------------------------------------------- */
+/* === 13. Profile Management Styling (profile.html) === */
+/* --------------------------------------------------- */
+.profile-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.profile-card {
+    /* Main container for visual separation */
+    background: var(--color-card-light);
+    border-radius: var(--radius-default);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    padding: 40px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.profile-header-area {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+    font-size: 3rem;
+}
+
+/* === NEW CODE FOR PROFILE PICTURE IMAGE === */
+.profile-avatar {
+    /* Set the image to fill the placeholder area */
+    width: 100%;
+    height: 100%;
+    /* Ensure the image is a circle */
+    border-radius: 50%;
+    /* Make sure the image covers the area without distortion */
+    object-fit: cover;
+    /* Override any default image styling that might conflict */
+    box-shadow: none;
+}
+/* ========================================= */
+
+
+.avatar-placeholder svg {
+    /* Styling for the user icon */
+    color: white;
+    width: 60px;
+    height: 60px;
+}
+
+.profile-title {
+    /* Adjust size and remove the border from the general H2 style */
+    font-size: 34px;
+    margin-bottom: 5px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.profile-course-info {
+    font-size: 1.1em;
+    color: #888;
+    margin-bottom: 0;
+    font-style: italic;
+}
+
+/* You may want to adjust this existing rule to remove the aggressive border for H2 inside the profile card: */
+.profile-card .profile-title {
+    border-bottom: none;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-form label {
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.profile-form input[type="text"],
+.profile-form textarea {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--color-text);
+    background-color: #f7f7f7;
+    transition: all 0.3s ease;
+}
+
+.profile-form input[type="text"]:focus,
+.profile-form textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    background-color: var(--color-card-light);
+    outline: none;
+}
+
+.profile-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.profile-container .btn-primary-hero {
+    align-self: flex-start; /* Aligns button to the left */
+    margin-top: 10px;
+}
+
+.view-link {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* --------------------------------------------------- */
+/* === 13.5 Authentication Form Styling (Login/Register) === */
+/* --------------------------------------------------- */
+.auth-container {
+    /* Narrower max-width for focus on Auth forms */
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto; /* Center the container */
+    padding: 30px 0;
+}
+
+.auth-title {
+    font-size: 38px;
+    margin-bottom: 30px;
+    /* Use the existing H2 styling, but increase margin/padding for visual separation */
+    border-bottom: 3px solid var(--color-primary);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between form groups */
+    margin-bottom: 25px;
+}
+
+/* --------------------------------------------------- */
+/* === Authentication Form Styling FIXES (Login/Register) === */
+/* --------------------------------------------------- */
+
+/* FIX 1: Ensure labels for Email Address and Password are dark. 
+    (This targets the labels inside form groups for auth forms)
+*/
+.auth-container .form-group label {
+    color: var(--color-text, #2c3e50) !important; /* Force dark text for readability */
+    font-weight: 600; /* Ensure label stands out */
+}
+
+/* FIX 2: Ensure the placeholders (if you use them) are also visible. 
+*/
+.auth-form input::placeholder {
+    color: #999; /* A visible, subtle gray */
+    opacity: 1; /* Fixes issues with some browsers dimming placeholders */
+}
+
+/* FIX 3: Ensure input text itself is dark. 
+*/
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    color: var(--color-text, #2c3e50); 
+}
+
+/* Use existing .form-group for label-input structure */
+
+/* Input styling from the profile/project forms should apply here: */
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--color-text);
+    background-color: #f7f7f7;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-form input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+    background-color: var(--color-card-light);
+    outline: none;
+}
+
+.login-btn {
+    width: 100%; /* Make the login button fill the width of the form */
+    margin-top: 10px;
+    padding: 15px 0;
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+.auth-footer-link {
+    text-align: center;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.auth-footer-link a.btn-link {
+    font-weight: 700;
+    /* Keep the button-link styling, but remove the margin */
+    margin: 0;
+}
+
+/* --------------------------------------------------- */
+/* === 13.6 Form & Readability Fixes (Project Management) === */
+/* --------------------------------------------------- */
+
+/* Fix for pale file name text */
+input[type="file"] {
+    color: var(--color-text, #2c3e50);
+}
+
+/* Ensure all primary text within content sections is dark, overriding any inherited light text from the body */
+.content h2,
+.content h3,
+.form-section-card label,
+.project-list-section h3,
+.data-table tbody td {
+    color: var(--color-text); /* Use the dark text color: #2c3e50 */
+}
+
+/* Fix for the pale text placeholders/headings in your specific structure */
+.form-section-card h3 {
+    color: var(--color-text);
+    /* Adding some bottom margin to separate heading from inputs */
+    margin-bottom: 20px;
+}
+
+/* Specific fix for input placeholders */
+.manage-form input::placeholder,
+.manage-form textarea::placeholder {
+    color: #999; /* A visible but subtle gray */
+}
+
+/* Ensure the 'Your Projects' heading below the form is also dark */
+.project-list-section h3 {
+    color: var(--color-text);
+}
+
+/* Container for two-column layout */
+.form-field-grid {
+    display: grid;
+    /* Two columns with equal width, separated by a gap */
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 25px; /* Vertical and horizontal gap */
+    margin-bottom: 25px;
+}
+
+/* For elements that should span the full width of the grid */
+.full-width-field {
+    grid-column: 1 / -1;
+}
+
+/* Base input styling refinement */
+.manage-form input[type="text"],
+.manage-form input[type="file"],
+.manage-form textarea,
+.manage-form .single-line-description {
+    /* Ensure inputs have a fixed height and matching padding for visual consistency */
+    padding: 12px 15px;
+    height: auto;
+    box-sizing: border-box; /* Include padding/border in height/width */
+}
+
+/* Dedicated styling for the new multi-line textarea */
+.manage-form textarea#long_description {
+    min-height: 180px; /* Taller area for detailed text */
+}
+
+
+/* Adjust Custom File Input appearance to fit the new padding */
+.custom-file-input-wrapper {
+    padding: 15px; /* Reduce vertical padding to align with other inputs */
+    height: 100%; /* Ensure it fills the grid cell height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+    .form-field-grid {
+        /* Stack all fields vertically on smaller screens */
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* --------------------------------------------------- */
+/* === 14. Dashboard Styling (dashboard.html) - NEW SECTION === */
+/* --------------------------------------------------- */
+
+.dashboard-header {
+    margin-bottom: 40px;
+}
+
+.welcome-heading {
+    /* Use the existing H2 styling for the primary heading */
+    font-size: 38px;
+    margin-bottom: 5px;
+    border-bottom: 3px solid var(--color-primary);
+    padding-bottom: 5px;
+}
+
+.dashboard-intro {
+    font-size: 1.1em;
+    color: #555;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* Dashboard Stat Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.stat-card {
+    background: var(--color-card-light);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: transform 0.3s ease, border-left 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid var(--color-primary); /* Left accent border */
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border-left: 5px solid #3a7bd5;
+}
+
+.stat-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    line-height: 1;
+}
+
+.primary-icon { background-color: #e6f0ff; } /* Light background for primary icon */
+.secondary-icon { background-color: #ffeaea; } /* Light background for secondary icon */
+.accent-icon { background-color: #f7e6ff; } /* Light background for accent icon */
+
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-size: 2.2em;
+    font-weight: 800;
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 1em;
+    color: #777;
+    margin-top: 5px;
+}
+
+.card-action-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95em;
+    margin-top: auto; /* Push link to the bottom */
+    transition: transform 0.3s ease;
+}
+
+.card-action-link:hover {
+    transform: translateX(3px);
+}
+
+/* Quick List Section Styling */
+.quick-list-section h3 {
+    /* Less aggressive styling for the list heading */
+    font-size: 28px;
+    margin-bottom: 20px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.project-list-group {
+    list-style: none;
+    padding: 0;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--color-card-light);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* --- FIX FOR MISALIGNED PROJECT LIST ITEMS (Your Existing Projects) --- */
+.project-list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.3s ease;
+    gap: 15px; /* Spacing between image and content */
+}
+
+.project-list-item:last-child {
+    border-bottom: none;
+}
+
+.project-list-item:hover {
+    background-color: #fafbff;
+}
+
+/* Project Image/Avatar Container for consistent sizing */
+.project-image-container {
+    width: 60px; /* Fixed width for the image */
+    height: 60px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-shrink: 0; /* Prevents image container from shrinking */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white; /* Ensures white background behind logo */
+}
+
+.project-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ensures the logo fits well within the container */
+    border-radius: 0; /* Remove existing radius that might conflict */
+    margin: 0;
+    box-shadow: none;
+    border: none;
+}
+
+/* Flex container for the Title, Description, Date, and Actions */
+.project-list-item-content {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    /* Use a responsive grid or carefully sized flex items here */
+    /* Use gap or explicit width for spacing */
+    gap: 15px;
+}
+
+/* Fix Title and Description to use space intelligently */
+.project-title-link {
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+    min-width: 150px; /* Give a fixed minimum space for the title */
+    flex-basis: 30%;
+    flex-shrink: 0;
+}
+
+.project-description {
+    font-size: 0.9em;
+    color: #666;
+    flex-grow: 1; /* Allows description to take up available space */
+    min-width: 150px;
+    flex-basis: 40%;
+}
+
+.project-date {
+    font-size: 0.85em;
+    color: #999;
+    min-width: 100px; /* Fixed width for date column */
+    text-align: right;
+    flex-shrink: 0;
+    flex-basis: 15%;
+}
+
+.project-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0; /* Prevents actions from shrinking */
+    min-width: 100px; /* Fixed width for actions column */
+    justify-content: flex-end;
+    flex-basis: 15%;
+}
+
+.action-edit-dashboard {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+/* Responsive adjustment for list layout */
+@media (max-width: 600px) {
+    .project-list-item {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .project-image-container {
+        margin-right: 10px;
+    }
+
+    .project-list-item-content {
+        flex-direction: column;
+        align-items: flex-start;
+        flex-basis: calc(100% - 75px); /* Take remaining space next to image */
+        flex-wrap: wrap;
+    }
+
+    .project-title-link,
+    .project-description,
+    .project-date {
+        flex-basis: 100%; /* Stack these vertically */
+        min-width: auto;
+        text-align: left;
+        margin-bottom: 5px;
+    }
+
+    .project-actions {
+        /* Move actions to a new line or wrap them neatly */
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 10px;
+    }
+}
+/* ---------------------------------------------------------------------- */
+
+
+/* Empty state button style */
+.add-first-project-btn {
+    margin: 20px auto 0;
+}
+
+.all-projects-link {
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* === Project List Table Readability Fix === */
+/* Assumes the table is inside a .project-list-section and uses the class .data-table */
+.project-list-section .data-table th,
+.data-table th {
+    /* FIX: Explicitly set the color to a dark, readable color. */
+    color: var(--color-text, #2c3e50);
+    font-weight: 600; /* Ensure headers stand out */
+    background-color: #f7f9fa; /* Optional: Give the header row a very light background */
+    text-align: left; /* Ensure text alignment is good */
+    padding: 12px 15px; /* Add some padding */
+    border-bottom: 2px solid #ddd;
+}
+/* ========================================= */
+
+/* --------------------------------------------------- */
+/* --- NEW STYLES FOR SQUARE IMAGES AND MODAL POP-UP --- */
+/* --------------------------------------------------- */
+
+/* 1. Square Image Styling */
+
+.project-card .project-image-container {
+    width: 100%;
+    /* 4:3 Aspect Ratio (100% width, 75% height relative to width) */
+    position: relative;
+    padding-bottom: 75%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+}
+
+.project-card .square-image {
+    /* Style the image itself */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the area without distortion */
+    cursor: pointer; /* Indicates it's clickable */
+    transition: opacity 0.3s ease;
+    /* Resetting conflicting styles from the main image rules */
+    border-radius: 0;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+}
+
+/* 2. Modal (Pop-up) Styling */
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 2000; /* Sit on top of everything */
+    padding-top: 60px; /* Location of the box */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.9); /* Dark overlay */
+    backdrop-filter: blur(5px);
+}
+
+/* Modal Content (Image) */
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 90%;
+    max-width: 900px;
+    animation-name: zoom;
+    animation-duration: 0.6s;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(74, 144, 226, 0.5); /* Subtle glow effect */
+}
+
+/* Caption of Modal Image */
+.caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 15px 0;
+    font-size: 1.1em;
+}
+
+/* The Close Button */
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    z-index: 2001;
+}
+
+.close:hover,
+.close:focus {
+    color: var(--color-primary);
+    text-shadow: 0 0 10px var(--color-primary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Add Animation */
+@keyframes zoom {
+    from {transform:scale(0.8)}
+    to {transform:scale(1)}
+}
+
+/* Responsive adjustments for modal */
+@media only screen and (max-width: 700px){
+    .modal-content {
+        width: 100%;
+    }
+    .modal {
+        padding-top: 15px;
+    }
+}
+
+
+/* --------------------------------------------------- */
+/* === Keyframes (Animations) === */
+/* --------------------------------------------------- */
+/* Keyframes - UPDATED for subtle floating monitor icon */
+@keyframes float-subtle {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(0.5deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes rotate-y {
+    0% { transform: perspective(600px) rotateY(0deg); }
+    100% { transform: perspective(600px) rotateY(360deg); }
+}
